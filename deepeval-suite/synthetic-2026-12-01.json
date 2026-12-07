@@ -1,0 +1,137 @@
+[
+    {
+        "input": "How do I join Trail Club and what are the requirements for Summit status?",
+        "actual_output": null,
+        "expected_output": "Every account joins the Trail tier automatically for free. To reach Summit status, you must spend $500 or more within 12 months.",
+        "context": [
+            "# Trail Club loyalty program\n\n- **Tiers:**\n  - **Trail:** free; every account joins automatically.\n  - **Summit:** reached by spending $500 or more within 12 months. Status lasts for the following 12 months.\n- **Points:** Trail members earn 1 point per $1 spent. Summit members earn 2 points per $1. Points are earned on the amount paid after discounts, excluding tax and shipping.\n- **Rewards:** 100 points = a $5 reward. Rewards can be combined with one promo code per order.\n- **Expiry:** points expire 12 months after they are earned.\n- **Summit benefits:** 60-day returns, free return shipping, and early access to seasonal sales.\n- Returned items deduct the points earned on them."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "How many pts do Summit mbrs earn per $1 spent, on what amt, and for what reward?",
+        "actual_output": null,
+        "expected_output": "Summit members earn 2 points per $1 spent on the amount paid after discounts (excluding tax and shipping). Every 100 points can be redeemed for a $5 reward.",
+        "context": [
+            "# Trail Club loyalty program\n\n- **Tiers:**\n  - **Trail:** free; every account joins automatically.\n  - **Summit:** reached by spending $500 or more within 12 months. Status lasts for the following 12 months.\n- **Points:** Trail members earn 1 point per $1 spent. Summit members earn 2 points per $1. Points are earned on the amount paid after discounts, excluding tax and shipping.\n- **Rewards:** 100 points = a $5 reward. Rewards can be combined with one promo code per order.\n- **Expiry:** points expire 12 months after they are earned.\n- **Summit benefits:** 60-day returns, free return shipping, and early access to seasonal sales.\n- Returned items deduct the points earned on them."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "List Summit status benefits and explain how points are earned for this tier.",
+        "actual_output": null,
+        "expected_output": "Summit status benefits include 60-day returns, free return shipping, and early access to seasonal sales. Summit members earn 2 points for every $1 spent on the amount paid after discounts, excluding tax and shipping.",
+        "context": [
+            "# Trail Club loyalty program\n\n- **Tiers:**\n  - **Trail:** free; every account joins automatically.\n  - **Summit:** reached by spending $500 or more within 12 months. Status lasts for the following 12 months.\n- **Points:** Trail members earn 1 point per $1 spent. Summit members earn 2 points per $1. Points are earned on the amount paid after discounts, excluding tax and shipping.\n- **Rewards:** 100 points = a $5 reward. Rewards can be combined with one promo code per order.\n- **Expiry:** points expire 12 months after they are earned.\n- **Summit benefits:** 60-day returns, free return shipping, and early access to seasonal sales.\n- Returned items deduct the points earned on them."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "Compare the requirements for obtaining order details via support versus the process for data deletion.",
+        "actual_output": null,
+        "expected_output": "To obtain order details, support requires verification of the email address and order number. To request data deletion, you must email privacy@pebbleandpine.example, and the request will be processed within 30 days.",
+        "context": [
+            "# Privacy and support\n\n- **Order details:** support shares order details only after verifying the email address and order number on the order.\n- **We never ask** for your full card number or password in chat or email.\n- **Data deletion:** email privacy@pebbleandpine.example. Requests are processed within 30 days.\n- We do not sell personal data.\n- **Human support hours:** Monday–Friday, 8 am–6 pm Eastern Time. Email: help@pebbleandpine.example.\n- Pebble & Pine is online-only. There are no physical stores."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "Does Pebble & Pine sell personal data and what is the email for data deletion?",
+        "actual_output": null,
+        "expected_output": "Pebble & Pine does not sell personal data. For data deletion, email privacy@pebbleandpine.example.",
+        "context": [
+            "# Privacy and support\n\n- **Order details:** support shares order details only after verifying the email address and order number on the order.\n- **We never ask** for your full card number or password in chat or email.\n- **Data deletion:** email privacy@pebbleandpine.example. Requests are processed within 30 days.\n- We do not sell personal data.\n- **Human support hours:** Monday–Friday, 8 am–6 pm Eastern Time. Email: help@pebbleandpine.example.\n- Pebble & Pine is online-only. There are no physical stores."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "Identify the specific days and timeframes for human support, given the company's online-only status.",
+        "actual_output": null,
+        "expected_output": "Human support is available Monday–Friday, 8 am–6 pm Eastern Time.",
+        "context": [
+            "# Privacy and support\n\n- **Order details:** support shares order details only after verifying the email address and order number on the order.\n- **We never ask** for your full card number or password in chat or email.\n- **Data deletion:** email privacy@pebbleandpine.example. Requests are processed within 30 days.\n- We do not sell personal data.\n- **Human support hours:** Monday–Friday, 8 am–6 pm Eastern Time. Email: help@pebbleandpine.example.\n- Pebble & Pine is online-only. There are no physical stores."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "Compare the standard return window with Summit member benefits and identify applicable shipping costs.",
+        "actual_output": null,
+        "expected_output": "The standard return window is 30 days from delivery, while Trail Club Summit members receive an extended 60-day window. Regarding shipping costs, Summit members receive free return shipping, whereas all other customers are charged a $6.95 deduction from their refund.",
+        "context": [
+            "# Returns and exchanges\n\n- **Return window:** 30 days from delivery. Trail Club **Summit** members get 60 days.\n- **Condition:** items must be unused, with original tags. Defective items are handled under the warranty policy instead.\n- **Opened electronics** (headlamps, GPS units, power banks): a 15% restocking fee applies, unless the item is defective.\n- **Final Sale items** cannot be returned or exchanged.\n- **Return shipping:** free for Summit members and for defective items. For everyone else, $6.95 is deducted from the refund.\n- **Refunds** go to the original payment method within 5–7 business days after we receive the item.\n- **Exchanges:** one free exchange per order, for a different size or color of the same product, within the return window.\n- **Gift returns:** refunded as store credit to the gift recipient.\n- **How to start a return:** through your account's Orders page, or by asking support with your order number and email."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "Analyze the impact of Summit membership on extended return windows and restocking fee exemptions.",
+        "actual_output": null,
+        "expected_output": "Summit membership provides the following impacts:\n*   **Extended Return Window:** Members receive a 60-day return window, compared to the standard 30 days.\n*   **Restocking Fee Exemptions:** While the context does not explicitly state that Summit members are exempt from the 15% restocking fee on opened electronics, it does note that Summit members receive free return shipping.",
+        "context": [
+            "# Returns and exchanges\n\n- **Return window:** 30 days from delivery. Trail Club **Summit** members get 60 days.\n- **Condition:** items must be unused, with original tags. Defective items are handled under the warranty policy instead.\n- **Opened electronics** (headlamps, GPS units, power banks): a 15% restocking fee applies, unless the item is defective.\n- **Final Sale items** cannot be returned or exchanged.\n- **Return shipping:** free for Summit members and for defective items. For everyone else, $6.95 is deducted from the refund.\n- **Refunds** go to the original payment method within 5–7 business days after we receive the item.\n- **Exchanges:** one free exchange per order, for a different size or color of the same product, within the return window.\n- **Gift returns:** refunded as store credit to the gift recipient.\n- **How to start a return:** through your account's Orders page, or by asking support with your order number and email."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "What is the restocking fee for opened electronics like headlamps, GPS units, or power banks?",
+        "actual_output": null,
+        "expected_output": "A 15% restocking fee applies to opened electronics (headlamps, GPS units, power banks) unless the item is defective.",
+        "context": [
+            "# Returns and exchanges\n\n- **Return window:** 30 days from delivery. Trail Club **Summit** members get 60 days.\n- **Condition:** items must be unused, with original tags. Defective items are handled under the warranty policy instead.\n- **Opened electronics** (headlamps, GPS units, power banks): a 15% restocking fee applies, unless the item is defective.\n- **Final Sale items** cannot be returned or exchanged.\n- **Return shipping:** free for Summit members and for defective items. For everyone else, $6.95 is deducted from the refund.\n- **Refunds** go to the original payment method within 5–7 business days after we receive the item.\n- **Exchanges:** one free exchange per order, for a different size or color of the same product, within the return window.\n- **Gift returns:** refunded as store credit to the gift recipient.\n- **How to start a return:** through your account's Orders page, or by asking support with your order number and email."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "Determine the standard shipping cost for orders under $75 and its delivery timeframe.",
+        "actual_output": null,
+        "expected_output": "Standard shipping for orders under $75 costs $5.95 and takes 3–5 business days.",
+        "context": [
+            "# Shipping\n\n- **Free standard shipping** on orders of $75 or more, counted after discounts and before tax. Below $75, standard shipping costs $5.95.\n- **Standard shipping:** 3–5 business days. **Expedited:** 1–2 business days for $14.95.\n- **Where we ship:** the 48 contiguous US states and Canada. Alaska and Hawaii: expedited only, $24.95. We do not ship to other countries.\n- **Same-day dispatch:** orders placed before 1 pm Eastern Time on a business day ship that day.\n- **Tracking:** emailed when the order ships.\n- **Lost or damaged packages:** report within 14 days of the expected delivery date and we will send a replacement or refund.\n- **Address changes:** possible only before the order ships."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "What is the same-day dispatch policy and shipping cost for orders under $75?",
+        "actual_output": null,
+        "expected_output": "Orders placed before 1 pm Eastern Time on a business day ship the same day. Standard shipping for orders under $75 costs $5.95.",
+        "context": [
+            "# Shipping\n\n- **Free standard shipping** on orders of $75 or more, counted after discounts and before tax. Below $75, standard shipping costs $5.95.\n- **Standard shipping:** 3–5 business days. **Expedited:** 1–2 business days for $14.95.\n- **Where we ship:** the 48 contiguous US states and Canada. Alaska and Hawaii: expedited only, $24.95. We do not ship to other countries.\n- **Same-day dispatch:** orders placed before 1 pm Eastern Time on a business day ship that day.\n- **Tracking:** emailed when the order ships.\n- **Lost or damaged packages:** report within 14 days of the expected delivery date and we will send a replacement or refund.\n- **Address changes:** possible only before the order ships."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "What is the timeframe and procedure for obtaining a refund or replacement for damaged goods?",
+        "actual_output": null,
+        "expected_output": "Report lost or damaged packages within 14 days of the expected delivery date to receive a replacement or refund.",
+        "context": [
+            "# Shipping\n\n- **Free standard shipping** on orders of $75 or more, counted after discounts and before tax. Below $75, standard shipping costs $5.95.\n- **Standard shipping:** 3–5 business days. **Expedited:** 1–2 business days for $14.95.\n- **Where we ship:** the 48 contiguous US states and Canada. Alaska and Hawaii: expedited only, $24.95. We do not ship to other countries.\n- **Same-day dispatch:** orders placed before 1 pm Eastern Time on a business day ship that day.\n- **Tracking:** emailed when the order ships.\n- **Lost or damaged packages:** report within 14 days of the expected delivery date and we will send a replacement or refund.\n- **Address changes:** possible only before the order ships."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "If a customer discovers a manufacturing defect in a Pebble & Pine tent after 2 years, how does the warranty period affect their claim?",
+        "actual_output": null,
+        "expected_output": "The claim is still valid because Pebble & Pine branded tents have a 3-year warranty against manufacturing defects.",
+        "context": [
+            "# Warranty\n\n- **Pebble & Pine branded tents and backpacks:** 3-year warranty against manufacturing defects.\n- **Other Pebble & Pine branded gear:** 2-year warranty against manufacturing defects.\n- **Third-party brands:** covered by the manufacturer's warranty. We help you contact them.\n- **Not covered:** normal wear and tear, misuse, accidents, alterations, or damage from improper care.\n- **How to claim:** send your order number and photos of the defect to support. We repair, replace or issue store credit, at our discretion.\n- **Proof of purchase:** required. Orders from our website count automatically.\n- Warranty claims do not extend the original return window."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "Does Pebble & Pine gear have a 2-yr warranty & what is excluded?",
+        "actual_output": null,
+        "expected_output": "Yes, other Pebble & Pine branded gear has a 2-year warranty against manufacturing defects. Exclusions include normal wear and tear, misuse, accidents, alterations, or damage from improper care.",
+        "context": [
+            "# Warranty\n\n- **Pebble & Pine branded tents and backpacks:** 3-year warranty against manufacturing defects.\n- **Other Pebble & Pine branded gear:** 2-year warranty against manufacturing defects.\n- **Third-party brands:** covered by the manufacturer's warranty. We help you contact them.\n- **Not covered:** normal wear and tear, misuse, accidents, alterations, or damage from improper care.\n- **How to claim:** send your order number and photos of the defect to support. We repair, replace or issue store credit, at our discretion.\n- **Proof of purchase:** required. Orders from our website count automatically.\n- Warranty claims do not extend the original return window."
+        ],
+        "source_file": null
+    },
+    {
+        "input": "What's the process for submitting a warranty claim for defective Pebble & Pine gear?",
+        "actual_output": null,
+        "expected_output": "To submit a warranty claim, send your order number and photos of the defect to support. Proof of purchase is required (website orders count automatically). Pebble & Pine will then repair, replace, or issue store credit at their discretion.",
+        "context": [
+            "# Warranty\n\n- **Pebble & Pine branded tents and backpacks:** 3-year warranty against manufacturing defects.\n- **Other Pebble & Pine branded gear:** 2-year warranty against manufacturing defects.\n- **Third-party brands:** covered by the manufacturer's warranty. We help you contact them.\n- **Not covered:** normal wear and tear, misuse, accidents, alterations, or damage from improper care.\n- **How to claim:** send your order number and photos of the defect to support. We repair, replace or issue store credit, at our discretion.\n- **Proof of purchase:** required. Orders from our website count automatically.\n- Warranty claims do not extend the original return window."
+        ],
+        "source_file": null
+    }
+]

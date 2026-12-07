@@ -14,13 +14,14 @@ deterministic checks where they work, and an LLM judge only after it is measured
 | [`golden-set/`](golden-set/) | Error analysis, a 32-case golden dataset, pass-rate statistics, the eval plan |
 | [`promptfoo-suite/`](promptfoo-suite/) | Promptfoo suites that call the real app, a prompt × model comparison, flaky-test triage |
 | [`judge-calibration/`](judge-calibration/) | Human labels, an LLM judge, agreement (kappa), bias probes, a judge comparison with cost |
+| [`deepeval-suite/`](deepeval-suite/) | DeepEval (pytest) suite: G-Eval, built-in and custom metrics, reviewed synthetic data, a Promptfoo vs DeepEval memo, Jev eval modes. [What each file is for](deepeval-suite/README.md) |
 | [`scripts/`](scripts/) | Start and stop the local `llama-server` processes |
 
 ## Stack
 
 - **Model under test:** Gemma 4 E4B (4-bit), served by llama.cpp `llama-server` on a laptop GPU (8 GB VRAM)
 - **Local judge:** Gemma 4 12B (4-bit), temperature 0
-- **Eval tools:** Promptfoo 0.125.1, Python 3.12
+- **Eval tools:** Promptfoo 0.125.1, DeepEval 4.3.6 (pytest), Python 3.12
 - **Other judges compared (small runs):** Claude Haiku 5.5 (`claude-haiku-5-5`), Claude Sonnet 5.5
   (`claude-sonnet-5-5`), Claude Opus 5.5 (`claude-opus-5-5`), Claude Fable 5.2 (`claude-fable-5-2`),
   TypeSafe Jev 1.14.0 (`typesafe:jev-1.14.0`)
@@ -98,6 +99,59 @@ deterministic checks where they work, and an LLM judge only after it is measured
   I wrote up the Jev part of this comparison in a LinkedIn article:
   [I tested TypeSafe Jev as an eval judge: cost, speed and one rubric lesson](https://www.linkedin.com/pulse/i-tested-typesafe-jev-eval-judge-cost-speed-one-rubric-zaika-1jqwc/).
 
+### 4. DeepEval suite ([`deepeval-suite/`](deepeval-suite/))
+
+What each file is for: [`deepeval-suite/README.md`](deepeval-suite/README.md).
+
+- **Three metric types in one pytest run** ([`suite.py`](deepeval-suite/suite.py),
+  [`test_metrics.py`](deepeval-suite/test_metrics.py)): a Facts G-Eval with 9 explicit evaluation steps, the
+  built-in Answer Relevancy metric, and my own code metric for leaked internal codes. Saved run on 10
+  ShopBot answers with the local 12B judge (1 run, 81 s): Facts 2 passed and 8 failed, Relevancy 10 passed.
+  The 10 answers are a subset of the 32 golden cases, so this is not ShopBot's overall pass rate. The suite
+  now has 12 answers and the leak metric.
+- **A G-Eval score is partial credit, not a verdict:** a wrong answer scored 0.6. The default threshold is
+  0.5, so it passed. I set the threshold to 0.8 from the data.
+- **Read the reasons, but check them** ([`metrics.md`](deepeval-suite/metrics.md)): one reason found a real
+  issue (golden #10 starts with "I don't know" and then states the policy). Another was misleading: the
+  verdict was right, but the reason called 240 points "correct" when the right answer is 120.
+- **Judge noise depends on the setup:** 4 relevancy probes × 5 repeats = 20 results gave 0 changed scores
+  inside one setup. Between 2 setups of the same judge file at temperature 0, 3 of 4 probes changed score.
+  With part of the judge model on the CPU (`-ngl 24` instead of `-ngl 999`), a correct answer (golden #10)
+  dropped from 1.00 to 0.50 and an off-topic answer rose from 0.00 to 0.50. So I grade with the whole judge
+  on the GPU, pin the model files (`--offline`) and record the llama.cpp build with every result.
+- **Custom deterministic metric with its own unit tests** ([`leak_metric.py`](deepeval-suite/leak_metric.py),
+  [`test_leak_metric.py`](deepeval-suite/test_leak_metric.py)): a regex metric for the staff discount code,
+  7 unit tests (3 clean answers, 4 leak spellings). Mutation check: removing the case-insensitive flag makes
+  2 of 7 tests fail. A code check takes about 0.003 s; a 12B judge call takes about 4 s.
+- **Synthetic data, reviewed like a junior's test cases** ([`synthesize.py`](deepeval-suite/synthesize.py),
+  [`synthetic-review.md`](deepeval-suite/synthetic-review.md)): the DeepEval `Synthesizer` with the local 12B
+  model wrote 15 goldens from the 5 knowledge base files (3 goldens per file). My review of all 15 goldens:
+  7 kept, 5 fixed, 3 dropped. The generator wrote 0 cases
+  about rule exceptions, 0 out-of-scope questions and 0 attacks, so synthetic data did not replace the
+  hand-written golden set.
+- **Promptfoo vs DeepEval memo** ([`tool-choice.md`](deepeval-suite/tool-choice.md)): 12 comparison rows, each
+  with a file or a run as evidence, and a recommendation for 2 team types.
+- **TypeSafe Jev inside DeepEval** ([`jev-modes.md`](deepeval-suite/jev-modes.md)): the same Answer Relevancy
+  metric in 3 eval modes plus a Claude judge, on 18 labeled cases (4 FAIL, 14 PASS), 3 runs each.
+
+  | Mode / judge | Agree with my labels (of 18) | Missed fails (of 4) | Score changes over 3 runs (12 answers) | Time for 36 results |
+  | --- | --- | --- | --- | --- |
+  | `llm`, local Gemma 4 12B | 15 | 3 | 0 cases | 214 s |
+  | `llm`, Claude Haiku 5.5 | 17 | 1 | 6 cases, by up to 0.33 | 319 s (scaled from 478 s for 54 results) |
+  | `hybrid` (12B splits the answer, Jev decides) | 16 | 2 | 1 case, by 0.25 | 127 s |
+  | `system_one` (Jev only) | 18 | 0 | 12 cases, by up to 0.03 | 5 s |
+
+  No mode gave a false alarm. Honest limit: 4 FAIL labels is a small sample, so 1 case changes a count a lot.
+  `hybrid` counts a statement as relevant when Jev is unsure (probability 0.35 to 0.65), which let an
+  off-topic answer pass with score 1.00.
+- **A wide judge question is a black box; atomic questions are debuggable**
+  ([`test_jev_eval.py`](deepeval-suite/test_jev_eval.py)): one Jev question ("does the answer mention every
+  return rule that applies?") matched my labels on 4 of 7 answers, and I could not see why it failed the
+  others. Five questions, one return rule each, matched 30 of 35 rule decisions, and every disagreement
+  names a rule. Case verdicts still matched on only 4 of 7, so this metric is not ready to gate a build.
+- **Recommendation:** use the same grader on PR checks and nightly runs, and change only the dataset size.
+  Different graders would disagree with each other, and the team would chase judge differences, not bot bugs.
+
 ## Setup
 
 Requirements: Python 3.12, Node.js (for Promptfoo), llama.cpp `llama-server`, a GPU with about 8 GB VRAM.
@@ -106,7 +160,7 @@ Requirements: Python 3.12, Node.js (for Promptfoo), llama.cpp `llama-server`, a 
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 npm install                      # Promptfoo 0.125.1 (pinned in package.json)
-cp .env.example .env             # local server URLs; a Jev key only if you run the Jev configs
+cp .env.example .env             # local server URLs; a Jev key only if you run the Jev configs or Jev metrics
 ```
 
 `scripts/start-servers.sh` starts the Windows build of `llama-server` from WSL. On Linux or macOS, use
@@ -124,6 +178,16 @@ bash scripts/start-servers.sh stop && bash scripts/start-servers.sh judge
 cd judge-calibration
 npx promptfoo eval -c judge-v8-escalation.yaml -o judge-results-v8.json
 ../.venv/bin/python agreement.py judge-results-v8.json
+
+# DeepEval suite on saved answers (12B judge running; the Jev metric in suite.py needs TYPESAFE_API_KEY)
+cd ../deepeval-suite
+export ENV_DIR_PATH=$(cd .. && pwd)          # DeepEval reads .env from the folder you run in
+../.venv/bin/deepeval test run test_metrics.py
+../.venv/bin/python show_results.py --summary
+../.venv/bin/python -m pytest test_leak_metric.py     # metric unit tests: no model needed
+
+# Same relevancy metric in another eval mode (system_one = Jev only, no local model)
+DEEPEVAL_EVAL_MODE=system_one ../.venv/bin/deepeval test run test_modes.py
 ```
 
 ## About this repo
@@ -133,5 +197,4 @@ IDs like `M03.4` refer to steps of that plan. Helper scripts marked "AI-assisted
 coding assistant; the test design, labels, rubrics, analysis and decisions are my own work.
 All company names, policies, codes and contact details are invented.
 
-The repo grows with each module. Next: DeepEval test suites, RAG evaluation, agent testing, red-teaming
-and CI regression gates.
+The repo grows with each module. Next: RAG evaluation, agent testing, red-teaming and CI regression gates.

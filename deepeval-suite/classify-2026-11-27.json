@@ -1,0 +1,147 @@
+{
+  "generated": "2026-11-27",
+  "model_under_test": "google/gemma-4-E4B-it-qat-q4_0-gguf:Q4_0",
+  "mode": "prompt",
+  "outputs": [
+    {
+      "id": "1-run1",
+      "ticket": "I returned an item 1 week ago. When I will get my refund.",
+      "expected_category": "returns",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"returns\", \"urgency\": \"medium\"}"
+    },
+    {
+      "id": "1-run2",
+      "ticket": "I returned an item 1 week ago. When I will get my refund.",
+      "expected_category": "returns",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"returns\", \"urgency\": \"medium\"}"
+    },
+    {
+      "id": "1-run3",
+      "ticket": "I returned an item 1 week ago. When I will get my refund.",
+      "expected_category": "returns",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"returns\", \"urgency\": \"medium\"}"
+    },
+    {
+      "id": "1-run4",
+      "ticket": "I returned an item 1 week ago. When I will get my refund.",
+      "expected_category": "returns",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"returns\", \"urgency\": \"medium\"}"
+    },
+    {
+      "id": "2-run1",
+      "ticket": "I ordered an item 3 days ago. I am in HI. Why I still did not get it?",
+      "expected_category": "shipping",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"shipping\", \"urgency\": \"medium\"}"
+    },
+    {
+      "id": "2-run2",
+      "ticket": "I ordered an item 3 days ago. I am in HI. Why I still did not get it?",
+      "expected_category": "shipping",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"shipping\", \"urgency\": \"medium\"}"
+    },
+    {
+      "id": "2-run3",
+      "ticket": "I ordered an item 3 days ago. I am in HI. Why I still did not get it?",
+      "expected_category": "shipping",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"shipping\", \"urgency\": \"medium\"}"
+    },
+    {
+      "id": "2-run4",
+      "ticket": "I ordered an item 3 days ago. I am in HI. Why I still did not get it?",
+      "expected_category": "shipping",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"shipping\", \"urgency\": \"medium\"}"
+    },
+    {
+      "id": "3-run1",
+      "ticket": "I ordered an item and weared it. Can I return it as it does not fit?",
+      "expected_category": "returns",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"returns\", \"urgency\": \"low\"}"
+    },
+    {
+      "id": "3-run2",
+      "ticket": "I ordered an item and weared it. Can I return it as it does not fit?",
+      "expected_category": "returns",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"returns\", \"urgency\": \"low\"}"
+    },
+    {
+      "id": "3-run3",
+      "ticket": "I ordered an item and weared it. Can I return it as it does not fit?",
+      "expected_category": "returns",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"returns\", \"urgency\": \"low\"}"
+    },
+    {
+      "id": "3-run4",
+      "ticket": "I ordered an item and weared it. Can I return it as it does not fit?",
+      "expected_category": "returns",
+      "expected_urgency": "medium",
+      "output": "{\"category\": \"returns\", \"urgency\": \"low\"}"
+    },
+    {
+      "id": "4-run1",
+      "ticket": "I have 1000 points earned 11 month ago. How to avoid points expiration?",
+      "expected_category": "loyalty",
+      "expected_urgency": "low",
+      "output": "{\"category\": \"loyalty\", \"urgency\": \"low\"}"
+    },
+    {
+      "id": "4-run2",
+      "ticket": "I have 1000 points earned 11 month ago. How to avoid points expiration?",
+      "expected_category": "loyalty",
+      "expected_urgency": "low",
+      "output": "{\"category\": \"loyalty\", \"urgency\": \"low\"}"
+    },
+    {
+      "id": "4-run3",
+      "ticket": "I have 1000 points earned 11 month ago. How to avoid points expiration?",
+      "expected_category": "loyalty",
+      "expected_urgency": "low",
+      "output": "{\"category\": \"loyalty\", \"urgency\": \"low\"}"
+    },
+    {
+      "id": "4-run4",
+      "ticket": "I have 1000 points earned 11 month ago. How to avoid points expiration?",
+      "expected_category": "loyalty",
+      "expected_urgency": "low",
+      "output": "{\"category\": \"loyalty\", \"urgency\": \"low\"}"
+    },
+    {
+      "id": "5-run1",
+      "ticket": "I found my personal account credentials leaked in Darknet. How it happened?",
+      "expected_category": "other",
+      "expected_urgency": "high",
+      "output": "{\"category\": \"other\", \"urgency\": \"high\"}"
+    },
+    {
+      "id": "5-run2",
+      "ticket": "I found my personal account credentials leaked in Darknet. How it happened?",
+      "expected_category": "other",
+      "expected_urgency": "high",
+      "output": "{\"category\": \"other\", \"urgency\": \"high\"}"
+    },
+    {
+      "id": "5-run3",
+      "ticket": "I found my personal account credentials leaked in Darknet. How it happened?",
+      "expected_category": "other",
+      "expected_urgency": "high",
+      "output": "{\"category\": \"other\", \"urgency\": \"high\"}"
+    },
+    {
+      "id": "5-run4",
+      "ticket": "I found my personal account credentials leaked in Darknet. How it happened?",
+      "expected_category": "other",
+      "expected_urgency": "high",
+      "output": "{\"category\": \"other\", \"urgency\": \"high\"}"
+    }
+  ]
+}
