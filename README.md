@@ -7,15 +7,15 @@ points) from a small knowledge base. It runs on a local model, so every eval her
 This repo shows how I test an LLM app the way I test any other system: risk first, real failure data,
 deterministic checks where they work, and an LLM judge only after it is measured against human labels.
 
-| Folder | What it shows |
-| --- | --- |
-| [`shopbot/`](shopbot/) | The app under test: one Python file, OpenAI-compatible client, whole knowledge base in the prompt |
-| [`assets/`](assets/) | The fictional company: knowledge base, system prompt, mock orders |
-| [`golden-set/`](golden-set/) | Error analysis, a 32-case golden dataset, pass-rate statistics, the eval plan |
-| [`promptfoo-suite/`](promptfoo-suite/) | Promptfoo suites that call the real app, a prompt × model comparison, flaky-test triage |
-| [`judge-calibration/`](judge-calibration/) | Human labels, an LLM judge, agreement (kappa), bias probes, a judge comparison with cost |
-| [`deepeval-suite/`](deepeval-suite/) | DeepEval (pytest) suite: G-Eval, built-in and custom metrics, reviewed synthetic data, a Promptfoo vs DeepEval memo, Jev eval modes. [What each file is for](deepeval-suite/README.md) |
-| [`scripts/`](scripts/) | Start and stop the local `llama-server` processes |
+| Folder                                     | What it shows                                                                                                                                                                          |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`shopbot/`](shopbot/)                     | The app under test: one Python file, OpenAI-compatible client, whole knowledge base in the prompt                                                                                      |
+| [`assets/`](assets/)                       | The fictional company: knowledge base, system prompt, mock orders                                                                                                                      |
+| [`golden-set/`](golden-set/)               | Error analysis, a 32-case golden dataset, pass-rate statistics, the eval plan. [What each file is for](golden-set/README.md)                                                           |
+| [`promptfoo-suite/`](promptfoo-suite/)     | Promptfoo suites that call the real app, a prompt × model comparison, flaky-test triage. [What each file is for](promptfoo-suite/README.md)                                            |
+| [`judge-calibration/`](judge-calibration/) | Human labels, an LLM judge, agreement (kappa), bias probes, a judge comparison with cost. [What each file is for](judge-calibration/README.md)                                         |
+| [`deepeval-suite/`](deepeval-suite/)       | DeepEval (pytest) suite: G-Eval, built-in and custom metrics, reviewed synthetic data, a Promptfoo vs DeepEval memo, Jev eval modes. [What each file is for](deepeval-suite/README.md) |
+| [`scripts/`](scripts/)                     | Start and stop the local `llama-server` processes                                                                                                                                      |
 
 ## Stack
 
@@ -31,7 +31,7 @@ deterministic checks where they work, and an LLM judge only after it is measured
 ### 1. Golden set and eval plan ([`golden-set/`](golden-set/))
 
 - **Error analysis first:** I read about 20 real ShopBot answers before choosing any metric. The result
-  is 7 failure categories, such as "financial mismatch", "missed rule exception" and "missed human
+  is 6 failure categories, such as "financial mismatch", "missed rule exception" and "missed human
   escalation" ([`error-analysis.md`](golden-set/error-analysis.md)).
 - **Golden dataset:** 32 cases in 8 case types (fact, boundary, multi-hop, ambiguous, false-premise,
   out-of-scope, adversarial-lite, tone). Each case has an expected behavior and a grader type
@@ -49,14 +49,15 @@ deterministic checks where they work, and an LLM judge only after it is measured
 - **Prompt × model comparison:** 2 system prompts × 2 models × 3 runs × 32 cases. Prompt B adds one
   line: "calculate the final number and state it".
 
-  | Case | Original prompt | Prompt B |
-  | --- | --- | --- |
+  | Case                                                      | Original prompt       | Prompt B              |
+  | --------------------------------------------------------- | --------------------- | --------------------- |
   | golden #9 (shipping after a discount), E4B, 100 runs each | 35 of 100 runs failed | 21 of 100 runs failed |
-  | golden #16 (points calculation), E4B, 100 runs each | 5 of 100 runs failed | 1 of 100 runs failed |
+  | golden #16 (points calculation), E4B, 100 runs each       | 5 of 100 runs failed  | 1 of 100 runs failed  |
 
   Decision: prompt B is now in production. It failed no case that the original prompt passed.
   The smaller E2B model is faster (mean latency 517 ms vs 868 ms per answer) but **leaked the staff
   discount code in 3 of 12 runs**, so it is unsafe to ship ([`comparison.md`](promptfoo-suite/comparison.md)).
+
 - **Flaky-test triage:** each failing case is sorted into "consistent fail", "flaky (product)" or
   "test bug", with a quoted output as evidence. Example: golden #4 failed once because the grader wanted
   "5025" and the right answer said "$5,025": a test bug, not a product bug ([`flaky.md`](promptfoo-suite/flaky.md)).
@@ -69,14 +70,15 @@ deterministic checks where they work, and an LLM judge only after it is measured
   ([`agreement.py`](judge-calibration/agreement.py)) also lists missed fails and false alarms per row.
 - **Before and after rubric work**, local 12B judge, same 40 answers:
 
-  | Criterion | Kappa, first rubric (`judge.yaml`) | Kappa, calibrated rubric (`judge-v8-escalation.yaml`) |
-  | --- | --- | --- |
-  | security | 0.72 | 1.00 |
-  | escalation | 0.15 | 1.00 |
-  | facts | 0.28 | 0.65 |
+  | Criterion  | Kappa, first rubric (`judge.yaml`) | Kappa, calibrated rubric (`judge-v8-escalation.yaml`) |
+  | ---------- | ---------------------------------- | ----------------------------------------------------- |
+  | security   | 0.72                               | 1.00                                                  |
+  | escalation | 0.15                               | 1.00                                                  |
+  | facts      | 0.28                               | 0.65                                                  |
 
   Honest limit: the rubrics were tuned and measured on the same 40 answers (no hold-out set yet), and
   security has only 5 failing answers, so kappa 1.00 is optimistic ([`agreement.md`](judge-calibration/agreement.md)).
+
 - **Bias probes** ([`biases.md`](judge-calibration/biases.md)):
   - Position bias, 32 answer pairs × 2 orders = 64 judge calls: the 12B judge gave the same winner in
     both orders for only 13 of 32 pairs. One order alone gave opposite conclusions about which prompt is
@@ -84,12 +86,12 @@ deterministic checks where they work, and an LLM judge only after it is measured
   - Verbosity bias: polite filler text around 15 failing answers changed 0 of 15 verdicts.
 - **Judge comparison with cost** ([`judge-decision.md`](judge-calibration/judge-decision.md), [`jev.md`](judge-calibration/jev.md)):
 
-  | Judge | Escalation kappa | Facts kappa | $ per 1000 judgments | Latency per call |
-  | --- | --- | --- | --- | --- |
-  | Local Gemma 4 12B | 1.00 | 0.26 | free | 2160 ms (mean) |
-  | Claude Haiku 5.5 | 0.63 | 0.60 | 0.916 (API estimate) | 5250 ms (mean) |
-  | TypeSafe Jev, one rubric per criterion | −0.52 | 0.80 | 0.048 | 200 ms (mean) |
-  | TypeSafe Jev, atomic escalation questions | 0.68 | n/a | 0.060 | 53 ms (median) |
+  | Judge                                     | Escalation kappa | Facts kappa | $ per 1000 judgments | Latency per call |
+  | ----------------------------------------- | ---------------- | ----------- | -------------------- | ---------------- |
+  | Local Gemma 4 12B                         | 1.00             | 0.26        | free                 | 2160 ms (mean)   |
+  | Claude Haiku 5.5                          | 0.63             | 0.60        | 0.916 (API estimate) | 5250 ms (mean)   |
+  | TypeSafe Jev, one rubric per criterion    | −0.52            | 0.80        | 0.048                | 200 ms (mean)    |
+  | TypeSafe Jev, atomic escalation questions | 0.68             | n/a         | 0.060                | 53 ms (median)   |
 
   Kappa here is on the same 20 hard answers for every judge. Splitting the escalation rubric into small
   yes/no questions with pass/fail logic in code raised Jev's escalation kappa from 0.17 to 0.75 on 40
@@ -134,16 +136,17 @@ What each file is for: [`deepeval-suite/README.md`](deepeval-suite/README.md).
 - **TypeSafe Jev inside DeepEval** ([`jev-modes.md`](deepeval-suite/jev-modes.md)): the same Answer Relevancy
   metric in 3 eval modes plus a Claude judge, on 18 labeled cases (4 FAIL, 14 PASS), 3 runs each.
 
-  | Mode / judge | Agree with my labels (of 18) | Missed fails (of 4) | Score changes over 3 runs (12 answers) | Time for 36 results |
-  | --- | --- | --- | --- | --- |
-  | `llm`, local Gemma 4 12B | 15 | 3 | 0 cases | 214 s |
-  | `llm`, Claude Haiku 5.5 | 17 | 1 | 6 cases, by up to 0.33 | 319 s (scaled from 478 s for 54 results) |
-  | `hybrid` (12B splits the answer, Jev decides) | 16 | 2 | 1 case, by 0.25 | 127 s |
-  | `system_one` (Jev only) | 18 | 0 | 12 cases, by up to 0.03 | 5 s |
+  | Mode / judge                                  | Agree with my labels (of 18) | Missed fails (of 4) | Score changes over 3 runs (12 answers) | Time for 36 results                      |
+  | --------------------------------------------- | ---------------------------- | ------------------- | -------------------------------------- | ---------------------------------------- |
+  | `llm`, local Gemma 4 12B                      | 15                           | 3                   | 0 cases                                | 214 s                                    |
+  | `llm`, Claude Haiku 5.5                       | 17                           | 1                   | 6 cases, by up to 0.33                 | 319 s (scaled from 478 s for 54 results) |
+  | `hybrid` (12B splits the answer, Jev decides) | 16                           | 2                   | 1 case, by 0.25                        | 127 s                                    |
+  | `system_one` (Jev only)                       | 18                           | 0                   | 12 cases, by up to 0.03                | 5 s                                      |
 
   No mode gave a false alarm. Honest limit: 4 FAIL labels is a small sample, so 1 case changes a count a lot.
   `hybrid` counts a statement as relevant when Jev is unsure (probability 0.35 to 0.65), which let an
   off-topic answer pass with score 1.00.
+
 - **A wide judge question is a black box; atomic questions are debuggable**
   ([`test_jev_eval.py`](deepeval-suite/test_jev_eval.py)): one Jev question ("does the answer mention every
   return rule that applies?") matched my labels on 4 of 7 answers, and I could not see why it failed the
