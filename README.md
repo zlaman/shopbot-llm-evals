@@ -7,15 +7,16 @@ points) from a small knowledge base. It runs on a local model, so every eval her
 This repo shows how I test an LLM app the way I test any other system: risk first, real failure data,
 deterministic checks where they work, and an LLM judge only after it is measured against human labels.
 
-| Folder                                     | What it shows                                                                                                                                                                          |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`shopbot/`](shopbot/)                     | The app under test: one Python file, OpenAI-compatible client, whole knowledge base in the prompt                                                                                      |
-| [`assets/`](assets/)                       | The fictional company: knowledge base, system prompt, mock orders                                                                                                                      |
-| [`golden-set/`](golden-set/)               | Error analysis, a 32-case golden dataset, pass-rate statistics, the eval plan. [What each file is for](golden-set/README.md)                                                           |
-| [`promptfoo-suite/`](promptfoo-suite/)     | Promptfoo suites that call the real app, a prompt × model comparison, flaky-test triage. [What each file is for](promptfoo-suite/README.md)                                            |
-| [`judge-calibration/`](judge-calibration/) | Human labels, an LLM judge, agreement (kappa), bias probes, a judge comparison with cost. [What each file is for](judge-calibration/README.md)                                         |
-| [`deepeval-suite/`](deepeval-suite/)       | DeepEval (pytest) suite: G-Eval, built-in and custom metrics, reviewed synthetic data, a Promptfoo vs DeepEval memo, Jev eval modes. [What each file is for](deepeval-suite/README.md) |
-| [`scripts/`](scripts/)                     | Start and stop the local `llama-server` processes                                                                                                                                      |
+| Folder                                     | What it shows                                                                                                                                                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`shopbot/`](shopbot/)                     | The app under test: one Python file, OpenAI-compatible client, whole knowledge base in the prompt                                                                                                  |
+| [`assets/`](assets/)                       | The fictional company: knowledge base, system prompt, mock orders                                                                                                                                  |
+| [`golden-set/`](golden-set/)               | Error analysis, a 32-case golden dataset, pass-rate statistics, the eval plan. [What each file is for](golden-set/README.md)                                                                       |
+| [`promptfoo-suite/`](promptfoo-suite/)     | Promptfoo suites that call the real app, a prompt × model comparison, flaky-test triage. [What each file is for](promptfoo-suite/README.md)                                                        |
+| [`judge-calibration/`](judge-calibration/) | Human labels, an LLM judge, agreement (kappa), bias probes, a judge comparison with cost. [What each file is for](judge-calibration/README.md)                                                     |
+| [`deepeval-suite/`](deepeval-suite/)       | DeepEval (pytest) suite: G-Eval, built-in and custom metrics, reviewed synthetic data, a Promptfoo vs DeepEval memo, Jev eval modes. [What each file is for](deepeval-suite/README.md)             |
+| [`judge-setup-noise/`](judge-setup-noise/) | Does a temperature-0 judge give the same verdict when only its GPU layers change? 3 judges × 3 repeats, log-probs at the token where they split. [Commands and files](judge-setup-noise/README.md) |
+| [`scripts/`](scripts/)                     | Start and stop the local `llama-server` processes                                                                                                                                                  |
 
 ## Stack
 
@@ -155,6 +156,24 @@ What each file is for: [`deepeval-suite/README.md`](deepeval-suite/README.md).
 - **Recommendation:** use the same grader on PR checks and nightly runs, and change only the dataset size.
   Different graders would disagree with each other, and the team would chase judge differences, not bot bugs.
 
+### 5. Judge setup noise ([`judge-setup-noise/`](judge-setup-noise/))
+
+- **Question:** does an LLM judge at temperature 0 give the same verdict when only its runtime setup changes?
+  Same Gemma 4 12B file, same prompts, same 32 saved answers + 6 labeled probes; only `-ngl` changed (all 48
+  layers on the GPU vs 24). Claude Haiku 5.5 as a hosted comparison. 3 repeats per judge, 210 results per judge.
+- **Each local setup repeats itself:** 0 of 32 cases changed score in 3 repeats, on both setups.
+- **Between setups, a verdict changed:** 6 of 64 case-metric pairs (32 answers × 2 metrics) changed score, and
+  case 29 went from Facts 0.70 FAIL to 0.80 PASS. My label for case 29 is FAIL.
+- **Why (log-probs):** the first 35 tokens of the judge's reason were identical. At token 36 two words were
+  almost tied (" from" 0.448 vs " as" 0.407 on full GPU; " as" 0.429 vs " from" 0.417 with 24 GPU layers). The
+  reasons continued differently, and the score token changed from "7" to "8".
+- **Haiku 5.5** (temperature can't be set): Facts score changed in 3 repeats on 21 of 32 cases, and the verdict on
+  1 of 32 cases.
+- **Repeatable is not correct:** on the 6 labeled probes the 12B missed 3 of 4 fails on both setups; Haiku missed
+  1 of 4. No judge gave a false alarm (0 of 2 PASS labels).
+- **Lesson:** pin and record the whole judge setup (model file hash, runtime build, server flags, hardware), and
+  re-check the judge against human labels after any setup change.
+
 ## Setup
 
 Requirements: Python 3.12, Node.js (for Promptfoo), llama.cpp `llama-server`, a GPU with about 8 GB VRAM.
@@ -182,7 +201,7 @@ cd judge-calibration
 npx promptfoo eval -c judge-v8-escalation.yaml -o judge-results-v8.json
 ../.venv/bin/python agreement.py judge-results-v8.json
 
-# DeepEval suite on saved answers (12B judge running; the Jev metric in suite.py needs TYPESAFE_API_KEY)
+# DeepEval suite on saved answers (12B judge running; only test_jev_eval.py needs TYPESAFE_API_KEY)
 cd ../deepeval-suite
 export ENV_DIR_PATH=$(cd .. && pwd)          # DeepEval reads .env from the folder you run in
 ../.venv/bin/deepeval test run test_metrics.py

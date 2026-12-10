@@ -1,7 +1,8 @@
 import pytest
 from deepeval.evaluate import assert_test
 from deepeval.test_case import LLMTestCase
-from suite import ANSWERS_JSON, KB, RETURN_EXCEPTIONS_JEV, RETURN_RULES_JEV
+from jev_metrics import RETURN_EXCEPTIONS_JEV, RETURN_RULES_JEV
+from suite import ANSWERS_JSON, KB
 
 # case_id, expected_credit, label (human label and reason; not used by the tests, kept for reading results)
 LABELS: list[tuple[str, float | None, str]] = [
