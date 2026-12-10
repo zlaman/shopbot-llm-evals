@@ -23,27 +23,27 @@ README), with every command, script and result.
 Full tables: [`results.md`](results.md). One row per case, judge, repeat and metric: [`results.csv`](results.csv)
 (630 rows).
 
-| Finding                                     | Numbers                                                                                                   |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Each 12B setup repeats itself               | 0 of 32 cases changed score in 3 repeats, on both setups, for both metrics                                |
-| Only `-ngl` changed                         | 6 of 64 case-metric pairs changed score; 1 verdict changed (case 29: Facts 0.70 FAIL → 0.80 PASS)         |
-| Haiku 5.5 (temperature can't be set)        | Facts score changed in 3 repeats on 21 of 32 cases, verdict on 1 of 32; relevancy score on 17 of 32 cases |
-| Probes vs my labels (relevancy, 0.3)        | Missed fails: 12B 3 of 4 on both setups, Haiku 1 of 4. False alarms: 0 of 2 for all 3 judges              |
-| Why `-ngl` changed case 29 (log-probs)      | First 35 tokens identical; token 36: full GPU " from" 0.448 vs " as" 0.407, 24 layers " as" 0.429 vs " from" 0.417 |
+| Finding                                | Numbers                                                                                                            |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Each 12B setup repeats itself          | 0 of 32 cases changed score in 3 repeats, on both setups, for both metrics                                         |
+| Only `-ngl` changed                    | 6 of 64 case-metric pairs changed score; 1 verdict changed (case 29: Facts 0.70 FAIL → 0.80 PASS)                  |
+| Haiku 5.5 (temperature can't be set)   | Facts score changed in 3 repeats on 21 of 32 cases, verdict on 1 of 32; relevancy score on 17 of 32 cases          |
+| Probes vs my labels (relevancy, 0.3)   | Missed fails: 12B 3 of 4 on both setups, Haiku 1 of 4. False alarms: 0 of 2 for all 3 judges                       |
+| Why `-ngl` changed case 29 (log-probs) | First 35 tokens identical; token 36: full GPU " from" 0.448 vs " as" 0.407, 24 layers " as" 0.429 vs " from" 0.417 |
 
 Time for 32 answers × 3 repeats: 12B full GPU 768 s, 12B with 24 GPU layers 3133 s, Haiku 980 s.
 
 ## Files
 
-| File                                         | What it is                                                                                                                              |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [`test_noise.py`](test_noise.py)             | 32 saved answers × Facts + relevancy (imports the metrics from `../deepeval-suite/suite.py`)                                            |
-| [`compare_judges.py`](compare_judges.py)     | Reads the 6 saved DeepEval runs and writes `results.csv` and `results.md` (helper script, AI-assisted)                                 |
-| [`logprob_probe.py`](logprob_probe.py)       | Records the exact judge prompts, sends them to each setup with log-probs on, finds the first different token (helper script, AI-assisted) |
-| [`logprob-prompts.json`](logprob-prompts.json) | The 3 recorded judge prompts (case 29 Facts; polite probe relevancy, calls 1 and 2)                                                   |
-| [`logprobs-full.json`](logprobs-full.json), [`logprobs-shared.json`](logprobs-shared.json) | Every output token with its top 5 alternatives, per setup                                 |
-| [`results.csv`](results.csv), [`results.md`](results.md) | All 630 results and the summary tables                                                                                      |
-| [`pytest.ini`](pytest.ini)                   | pytest setting for async tests                                                                                                          |
+| File                                                                                       | What it is                                                                                                                                |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [`test_noise.py`](test_noise.py)                                                           | 32 saved answers × Facts + relevancy (imports the metrics from `../deepeval-suite/suite.py`)                                              |
+| [`compare_judges.py`](compare_judges.py)                                                   | Reads the 6 saved DeepEval runs and writes `results.csv` and `results.md` (helper script, AI-assisted)                                    |
+| [`logprob_probe.py`](logprob_probe.py)                                                     | Records the exact judge prompts, sends them to each setup with log-probs on, finds the first different token (helper script, AI-assisted) |
+| [`logprob-prompts.json`](logprob-prompts.json)                                             | The 3 recorded judge prompts (case 29 Facts; polite probe relevancy, calls 1 and 2)                                                       |
+| [`logprobs-full.json`](logprobs-full.json), [`logprobs-shared.json`](logprobs-shared.json) | Every output token with its top 5 alternatives, per setup                                                                                 |
+| [`results.csv`](results.csv), [`results.md`](results.md)                                   | All 630 results and the summary tables                                                                                                    |
+| [`pytest.ini`](pytest.ini)                                                                 | pytest setting for async tests                                                                                                            |
 
 The raw DeepEval result files are not committed: they hold local paths. `results.csv` is the clean copy.
 
@@ -128,5 +128,5 @@ If you skip the Haiku run, remove its line from `JUDGES` in `compare_judges.py`.
 
 - One laptop, one GPU, one local judge model, one runtime (llama.cpp).
 - 32 saved answers without human labels, plus 6 probes labeled by one person.
-- 3 repeats per judge: enough to show that the setup *can* change a verdict, too few for a general rate.
+- 3 repeats per judge: enough to show that the setup _can_ change a verdict, too few for a general rate.
 - Haiku through the Claude Agent SDK on a subscription plan, not the API.
