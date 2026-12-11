@@ -174,6 +174,9 @@ What each file is for: [`deepeval-suite/README.md`](deepeval-suite/README.md).
 - **Lesson:** pin and record the whole judge setup (model file hash, runtime build, server flags, hardware), and
   re-check the judge against human labels after any setup change.
 
+  I wrote up this experiment in a LinkedIn article:
+  [Same judge, same text, temperature 0: different verdict](https://www.linkedin.com/pulse/same-judge-text-temperature-0-different-verdict-oleksandr-zaika-jpqqc).
+
 ## Setup
 
 Requirements: Python 3.12, Node.js (for Promptfoo), llama.cpp `llama-server`, a GPU with about 8 GB VRAM.

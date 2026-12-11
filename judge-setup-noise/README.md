@@ -1,8 +1,8 @@
 # Judge setup noise: same judge, same text, temperature 0, different verdict
 
 Does an LLM judge at temperature 0 give the same verdict when only its runtime setup changes? This folder holds
-the experiment behind my article "Same judge, same text, temperature 0: different verdict" (link: see the main
-README), with every command, script and result.
+the experiment behind my LinkedIn article
+[Same judge, same text, temperature 0: different verdict](https://www.linkedin.com/pulse/same-judge-text-temperature-0-different-verdict-oleksandr-zaika-jpqqc), with every command, script and result.
 
 ## What I tested
 
